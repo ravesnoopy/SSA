@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020b08">
+  <meta name="description" content="Experiencia interna de concientización sobre seguridad y phishing.">
+  <title>Espacio más seguro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app" aria-live="polite">
+    <section class="screen screen-video active" id="phase1" aria-label="Video de introducción">
+      <div class="artboard video-artboard">
+        <div class="video-window">
+          <iframe id="introVideo"
+            src="https://www.youtube-nocookie.com/embed/M2HaMR3H0Cg?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1"
+            title="Video de introducción"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen screen-alert" id="phase2" aria-label="Aviso de seguridad">
+      <div class="artboard alert-artboard">
+        <button class="image-hotspot close-hotspot" id="closeProgram" aria-label="Cerrar programa e ir a Desinstalar y reanudar" title="Cerrar programa"></button>
+        <button class="image-hotspot email-hotspot" id="copyEmail" aria-label="Copiar romeroleonardo82325@gmail.com al portapapeles" title="Copiar correo"></button>
+        <span class="toast" id="copyToast" role="status">Correo copiado</span>
+      </div>
+    </section>
+
+    <section class="screen screen-resume" id="phase3" aria-label="Desinstalar y reanudar">
+      <div class="artboard resume-artboard"></div>
+    </section>
+
+    <section class="screen screen-dashboard" id="dashboard" aria-label="Dashboard">
+      <h1>DASHBOARD</h1>
+    </section>
+  </main>
+
+  <button id="adminAccess" class="admin-access" aria-label="Abrir acceso de administrador" title="Administrador"></button>
+
+  <dialog id="passwordDialog" class="password-dialog">
+    <form id="passwordForm" method="dialog">
+      <label for="adminPassword">Contraseña</label>
+      <input id="adminPassword" type="password" inputmode="numeric" autocomplete="off" maxlength="12" required>
+      <p class="password-error" id="passwordError" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button type="button" class="secondary-button" id="cancelPassword">Cancelar</button>
+        <button type="submit" class="primary-button">Entrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+  <script>
+    // YouTube IFrame API: when the intro finishes, show the awareness notice.
+    const ytScript = document.createElement('script');
+    ytScript.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(ytScript);
+    let introPlayer;
+    window.onYouTubeIframeAPIReady = function () {
+      introPlayer = new YT.Player('introVideo', {
+        events: {
+          onStateChange: function (event) {
+            if (event.data === YT.PlayerState.ENDED) window.CyberApp.show('phase2');
+          }
+        }
+      });
+    };
+  </script>
+</body>
+</html>
